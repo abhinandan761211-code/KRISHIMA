@@ -1,0 +1,22 @@
+# Build context = repository root (the image needs both backend/ and frontend/).
+**/node_modules
+**/dist
+**/.venv
+**/venv
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/*.tsbuildinfo
+
+# Never bake secrets or local state into an image layer.
+**/.env
+**/.env.*
+!**/.env.example
+.git
+.vscode
+**/.DS_Store
+backend/supabase/.temp
+
+# Docs and test-only material are not needed at runtime.
+backend/tests
+backend/openapi.json

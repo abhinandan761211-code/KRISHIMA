@@ -1,0 +1,85 @@
+"""API v1 router: mounts every business module under /api/v1."""
+
+from fastapi import APIRouter
+
+from app.api.v1 import (
+    activities,
+    addresses,
+    ai,
+    attendance,
+    auth,
+    buyer_workspace,
+    delivery,
+    equipment,
+    equipment_services,
+    farms,
+    finance,
+    harvest,
+    hiring,
+    listing_offers,
+    listing_photos,
+    listings,
+    moderation,
+    notifications,
+    offers,
+    order_extras,
+    orders,
+    payments,
+    pilot_feedback,
+    posts,
+    purchase,
+    retailer,
+    schemes,
+    shop,
+    soil,
+    staff,
+    suppliers,
+    transport,
+    users,
+    vehicles,
+    wages,
+    warehouses,
+    worker_account,
+    worker_extras,
+)
+
+api_router = APIRouter(prefix="/api/v1")
+api_router.include_router(auth.router)
+api_router.include_router(addresses.router)
+api_router.include_router(users.router)
+api_router.include_router(listings.router)
+api_router.include_router(listing_photos.router)
+api_router.include_router(listing_offers.router)
+api_router.include_router(moderation.router)
+api_router.include_router(orders.router)
+api_router.include_router(order_extras.router)
+api_router.include_router(payments.router)
+api_router.include_router(pilot_feedback.router)
+api_router.include_router(warehouses.router)
+api_router.include_router(hiring.router)
+api_router.include_router(attendance.router)
+api_router.include_router(delivery.router)
+api_router.include_router(equipment.router)
+api_router.include_router(equipment_services.router)
+api_router.include_router(farms.router)
+api_router.include_router(harvest.router)
+api_router.include_router(soil.router)
+api_router.include_router(finance.router)
+api_router.include_router(purchase.router)
+api_router.include_router(offers.router)
+api_router.include_router(posts.router)
+api_router.include_router(activities.router)
+api_router.include_router(ai.router)
+api_router.include_router(notifications.router)
+api_router.include_router(shop.router)
+api_router.include_router(retailer.router)
+api_router.include_router(staff.router)
+api_router.include_router(suppliers.router)
+api_router.include_router(wages.router)
+api_router.include_router(vehicles.router)
+api_router.include_router(schemes.router)
+api_router.include_router(worker_extras.router)
+api_router.include_router(worker_account.router)
+api_router.include_router(worker_account.support_router)
+api_router.include_router(transport.router)
+api_router.include_router(buyer_workspace.router)

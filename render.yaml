@@ -1,0 +1,45 @@
+# Render Blueprint for the KRISHIMA pilot — one Docker Web Service, HTTPS included.
+#
+#   Dashboard -> New -> Blueprint -> pick this repository -> Apply
+#
+# Every secret is `sync: false`, so Render prompts for it and the value is never
+# stored in this file. See backend/PILOT_DEPLOYMENT.md section 9 for each value.
+services:
+  - type: web
+    name: krishima-pilot
+    runtime: docker
+    plan: starter            # 512 MB / always-on; the free plan sleeps and drops users
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      # --- identity ---
+      - key: ENVIRONMENT
+        value: pilot
+      - key: APP_NAME
+        value: KRISHIMA Pilot API
+      # --- pilot database: the EFFECTIVE connection Alembic migrates ---
+      - key: DATABASE_URL          # Supabase Session pooler DSN of the PILOT project
+        sync: false
+      - key: PILOT_DB_PROJECT_REF  # pilot project ref; the pre-migration guard checks it
+        sync: false
+      - key: JWT_SECRET_KEY        # 48+ random chars generated on the server
+        generateValue: true
+      # --- private video bucket (pilot project) ---
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY   # server only — never reaches the browser
+        sync: false
+      - key: SUPABASE_STORAGE_BUCKET
+        value: krishima-videos
+      - key: VIDEO_MAX_BYTES
+        value: "26214400"
+      # --- support desk: set to the pilot operator's user id AFTER it is known ---
+      - key: SUPPORT_OPERATOR_IDS
+        sync: false
+      # --- AI voice drafts (optional; leave AI_API_KEY unset to keep the feature 503) ---
+      - key: AI_PROVIDER
+        value: openai
+      - key: AI_API_KEY
+        sync: false

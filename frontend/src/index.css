@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  @apply bg-stone-50 font-sans text-stone-900 antialiased;
+  /* Respect iPhone safe areas without extra padding on desktop. */
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Larger tap targets on touch devices; avoid iOS zoom-on-focus (>=16px inputs). */
+input,
+select,
+textarea,
+button {
+  font-size: max(16px, 0.875rem);
+}
+
+/* Keep focus obvious for keyboard users. */
+:focus-visible {
+  @apply outline-none ring-2 ring-leaf-500 ring-offset-2;
+}
